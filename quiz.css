@@ -195,3 +195,23 @@
   .quiz-game{grid-template-columns:minmax(0,1fr) minmax(430px,24%)}
   .quiz-ladder li{font-size:clamp(36px,1.25vh,52px)}
 }
+
+/* The portrait capsule has room to spread the quiz from top to bottom. */
+@media (orientation:portrait) and (min-height:900px){
+  .quiz-intro{width:min(92%,1300px);min-height:calc(100vh - 13vh);padding:2vh 0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:clamp(12px,1vh,34px)}
+  .quiz-intro h2,.quiz-intro p{margin:0}
+  .quiz-intro .quiz-modes{width:100%;margin:0;gap:clamp(12px,1.2vw,30px)}
+  .quiz-intro .quiz-mode{padding:clamp(28px,2.5vh,85px) 14px}
+  .quiz-intro .quiz-timer-options{margin:0;gap:clamp(14px,1vw,30px)}
+  .quiz-intro .quiz-primary{margin-top:0}
+  .quiz-game{align-items:stretch;min-height:calc(100vh - 13vh);padding:clamp(24px,2vh,72px) 0}
+  .quiz-main{display:flex;flex-direction:column;justify-content:space-between;min-height:0;margin:0}
+  .quiz-question{margin:clamp(18px,1.7vh,48px) 0}
+  .quiz-answers{gap:clamp(20px,2vh,64px)}
+  .quiz-actions{margin-top:clamp(28px,3vh,90px);gap:clamp(14px,1.2vw,34px)}
+  .quiz-ladder{align-self:stretch;justify-content:space-between;gap:clamp(10px,1vh,30px)}
+  .quiz-ladder li{min-height:clamp(62px,5.3vh,190px);font-size:clamp(20px,1.35vh,48px);padding:clamp(12px,1vh,34px) clamp(12px,1vw,32px)}
+  .quiz-friend{justify-content:safe center;gap:clamp(10px,1vh,32px)}
+  .quiz-friend-people{height:clamp(200px,13vh,500px)}
+  .quiz-friend-answer{min-height:clamp(76px,5.5vh,155px)}
+}

@@ -12,7 +12,7 @@ const worlds=[
 let catalogue,selected=null,tab='overview',moonFilter='',selectedMoon=null,narration=true;
 const $=s=>document.querySelector(s);const asset=n=>n==='Earth'?'assets/Earth-display.jpg':`assets/${n}.jpg`;
 const colors=worlds.map(w=>w.color);
-fetch('assets/catalogue.json').then(r=>r.json()).then(d=>{catalogue=d;worlds.slice(1).forEach((w,i)=>{let p=d.planets[i];w.diameter=p.diameter.toLocaleString()+' km';w.year=p.year;w.moons=p.moons;w.description=p.english});renderList();render()}).catch(()=>{renderList();render()});
+Promise.resolve(window.SOLAR_CATALOGUE).then(d=>{catalogue=d;worlds.slice(1).forEach((w,i)=>{let p=d.planets[i];w.diameter=p.diameter.toLocaleString()+' km';w.year=p.year;w.moons=p.moons;w.description=p.english});renderList();render()}).catch(()=>{renderList();render()});
 function renderList(){ $('#body-list').innerHTML=worlds.map((w,i)=>`<button class="body-row ${selected===i?'active':''}" data-i="${i}" aria-label="Explore ${w.name}"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="dot" style="--c:${w.color};--img:${i?'url('+asset(w.name)+')':'none'}"></span><span class="name">${w.name}</span><span class="kind">${w.type}</span><span class="arrow">↗</span></button>`).join('');document.querySelectorAll('.body-row').forEach(b=>b.onclick=()=>select(+b.dataset.i))}
 function select(i){selected=i;tab='overview';selectedMoon=null;moonFilter='';render();renderList();if(narration)speak(worlds[i].intro)}
 function speak(s){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.rate=.9;u.lang='en-US';speechSynthesis.speak(u)}

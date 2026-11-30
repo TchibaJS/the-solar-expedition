@@ -1,6 +1,6 @@
 const narratorAudio=new Audio();
 narratorAudio.preload='none';
-let narratorVoice=localStorage.getItem('solar-atlas.voice')||'alba';
+let narratorVoice=safeStoreGet('solar-atlas.voice')||'alba';
 let narrationSection='overview';
 let audioRequest=0;
 if(!['alba','charles','anna','estelle'].includes(narratorVoice))narratorVoice='alba';
@@ -78,7 +78,7 @@ document.querySelectorAll('.tab').forEach(button=>button.onclick=()=>{
 });
 $('#voice').onchange=event=>{
   narratorVoice=event.target.value;
-  localStorage.setItem('solar-atlas.voice',narratorVoice);
+  safeStoreSet('solar-atlas.voice',narratorVoice);
   playCurrent();
 };
 $('#sound').onclick=()=>{
