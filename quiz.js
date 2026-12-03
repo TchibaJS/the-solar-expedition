@@ -133,7 +133,7 @@
   function show(which) { stopFriend();if(which!=='game')stopTimer();['intro','game','milestone','end'].forEach(x=>$q('#quiz-'+x).hidden=x!==which); state=which; window.localizeQuiz?.(); }
   function open() { if(typeof stopNarration==='function') stopNarration(); screen.hidden=false; document.body.classList.add('quiz-open'); show('intro'); $q('#quiz-close').focus(); }
   function close() { stopTimer();stopFriend();window.quizSounds?.stop();screen.hidden=true; document.body.classList.remove('quiz-open'); }
-  function renderLadder() { $q('#quiz-ladder').innerHTML=missionStops.map((_,i)=>`<li class="${i===score?'current':i<score?'passed':''}"><span>${String(i+1).padStart(2,'0')}</span><strong>${stopName(i)}</strong></li>`).reverse().join(''); }
+  function renderLadder(launch=false) { $q('#quiz-ladder').innerHTML=missionStops.map((_,i)=>`<li class="${i===score?'current':i<score?'passed':''}${launch&&i===score-1?' launching':''}"><span>${String(i+1).padStart(2,'0')}</span><strong>${stopName(i)}</strong>${launch&&i===score-1?'<span class="quiz-ship" aria-hidden="true">🚀</span>':''}</li>`).reverse().join(''); }
   function renderQuestion() {
     if(round>=10) return finish(true);
     locked=false;
@@ -168,7 +168,7 @@
     milestonePoints=correct&&score===5?5:correct&&score===10?10:0;
     $q('#quiz-next').textContent=milestonePoints?local('CELEBRATE ↗','CÉLÉBRER ↗'):correct?(round===9?'SEE RESULTS':'NEXT QUESTION'):'SEE RESULTS';
     $q('#quiz-next').hidden=false;
-    renderLadder();burst(correct);if(correct)window.quizSounds?.correct(streak);else window.quizSounds?.wrong(i===null);window.localizeQuiz?.();
+    renderLadder(correct);burst(correct);if(correct)window.quizSounds?.correct(streak);else window.quizSounds?.wrong(i===null);window.localizeQuiz?.();
     $q('#quiz-next').onclick=()=>{if(!correct)finish(false);else if(milestonePoints)showMilestone();else {round++;if(round===10)finish(true);else renderQuestion()}};
   }
   function showMilestone(){
